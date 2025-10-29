@@ -1,0 +1,437 @@
+/* Custom Styles for Sakthi Dental Clinic */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Banner Image Slider */
+.slider-container {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slider-container img {
+    width: 100%;
+    flex-shrink: 0;
+}
+
+#banner-slider {
+    position: relative;
+}
+
+.slider-dot {
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.slider-dot:hover {
+    opacity: 1 !important;
+}
+
+#prev-slide, #next-slide {
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Dark Mode Styles */
+body.dark-mode {
+    background-color: #1a1a1a;
+    color: #e5e5e5;
+}
+
+body.dark-mode nav {
+    background-color: #2d2d2d !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .text-gray-700 {
+    color: #d1d1d1 !important;
+}
+
+body.dark-mode .text-gray-800 {
+    color: #e5e5e5 !important;
+}
+
+body.dark-mode .text-gray-600 {
+    color: #b8b8b8 !important;
+}
+
+body.dark-mode .bg-white {
+    background-color: #2d2d2d !important;
+}
+
+body.dark-mode .bg-gray-50,
+body.dark-mode .bg-gradient-to-br {
+    background: linear-gradient(to bottom right, #2d2d2d, #1a1a1a) !important;
+}
+
+body.dark-mode .from-purple-50,
+body.dark-mode .to-pink-50 {
+    background: linear-gradient(135deg, #3d2d4d 0%, #4d2d3d 100%) !important;
+}
+
+body.dark-mode .from-purple-100,
+body.dark-mode .to-pink-100 {
+    background: linear-gradient(135deg, #4d3d5d 0%, #5d3d4d 100%) !important;
+}
+
+body.dark-mode .shadow-md,
+body.dark-mode .shadow-lg,
+body.dark-mode .shadow-xl,
+body.dark-mode .shadow-2xl {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode footer {
+    background-color: #0f0f0f !important;
+}
+
+body.dark-mode .bg-gray-800 {
+    background-color: #0f0f0f !important;
+}
+
+body.dark-mode .text-gray-400 {
+    color: #9ca3af !important;
+}
+
+body.dark-mode input,
+body.dark-mode textarea {
+    background-color: #2d2d2d;
+    color: #e5e5e5;
+    border-color: #4d4d4d;
+}
+
+body.dark-mode input:focus,
+body.dark-mode textarea:focus {
+    border-color: #9333ea;
+    background-color: #3d3d3d;
+}
+
+body.dark-mode .bg-purple-600 {
+    background-color: #7c3aed !important;
+}
+
+body.dark-mode .bg-pink-500 {
+    background-color: #ec4899 !important;
+}
+
+/* Theme Toggle Button Animation */
+#theme-toggle i,
+#theme-toggle-mobile i {
+    transition: transform 0.3s ease;
+}
+
+#theme-toggle:hover i,
+#theme-toggle-mobile:hover i {
+    transform: rotate(20deg);
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #9333ea;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #7e22ce;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Hero Section Background Pattern */
+.hero-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 20% 50%, rgba(147, 51, 234, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+/* Card Hover Effects */
+.card-hover {
+    transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(147, 51, 234, 0.2);
+}
+
+/* Button Styles */
+button, .btn {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover, .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(147, 51, 234, 0.3);
+}
+
+/* Form Styles */
+input:focus, textarea:focus {
+    border-color: #9333ea;
+    outline: none;
+}
+
+/* FAQ Accordion Styles */
+.faq-question {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.faq-question:hover {
+    background-color: rgba(147, 51, 234, 0.1);
+}
+
+.faq-question i {
+    transition: transform 0.3s ease;
+}
+
+.faq-question.active i {
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.faq-answer.show {
+    max-height: 500px;
+}
+
+/* Mobile Menu Animation */
+#mobile-menu {
+    transition: all 0.3s ease;
+}
+
+/* Loading Animation */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #9333ea;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+/* Responsive Images */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Gradient Text */
+.gradient-text {
+    background: linear-gradient(135deg, #9333ea 0%, #ec4899 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Shadow Effects */
+.shadow-custom {
+    box-shadow: 0 4px 6px rgba(147, 51, 234, 0.1), 0 2px 4px rgba(147, 51, 234, 0.06);
+}
+
+/* Testimonial Card Styles */
+.testimonial-card {
+    transition: all 0.3s ease;
+}
+
+.testimonial-card:hover {
+    transform: scale(1.02);
+}
+
+/* Footer Links */
+footer a {
+    transition: color 0.3s ease;
+}
+
+/* Success/Error Messages */
+.success-message {
+    background-color: #d1fae5;
+    color: #065f46;
+    border-left: 4px solid #10b981;
+}
+
+.error-message {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border-left: 4px solid #ef4444;
+}
+
+/* Accessibility */
+a:focus, button:focus {
+    outline: 2px solid #9333ea;
+    outline-offset: 2px;
+}
+
+/* Print Styles */
+@media print {
+    nav, footer, .no-print {
+        display: none;
+    }
+}
+
+/* Responsive Typography */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    h2 {
+        font-size: 1.75rem;
+    }
+    
+    h3 {
+        font-size: 1.25rem;
+    }
+}
+
+/* Custom Container */
+.container {
+    max-width: 1200px;
+}
+
+/* Utility Classes */
+.text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.backdrop-blur {
+    backdrop-filter: blur(10px);
+}
+
+/* Pulse Animation for CTA */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+.pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Skeleton Loading */
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s ease-in-out infinite;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Tooltip */
+.tooltip {
+    position: relative;
+}
+
+.tooltip::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.tooltip:hover::after {
+    opacity: 1;
+}
+
+/* Grid Layout Enhancement */
+.grid-auto-fit {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Custom Border Radius */
+.rounded-custom {
+    border-radius: 1.5rem;
+}
+
+/* Gradient Backgrounds */
+.bg-gradient-purple {
+    background: linear-gradient(135deg, #9333ea 0%, #7e22ce 100%);
+}
+
+.bg-gradient-pink {
+    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+}

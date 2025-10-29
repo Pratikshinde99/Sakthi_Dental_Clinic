@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Sakthi Dental Clinic</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-100">
+    
+    <!-- Top Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <img src="../assets/images/SDC Logo.png" alt="SDC Logo" class="h-12">
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-800">Admin Dashboard</h1>
+                        <p class="text-sm text-gray-600">Sakthi Dental Clinic</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span id="admin-name" class="text-gray-700"></span>
+                    <button id="logout-btn" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        
+        <!-- Statistics Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            
+            <!-- Total Contacts -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm">Total Contacts</p>
+                        <h3 id="total-contacts" class="text-3xl font-bold text-purple-600">0</h3>
+                    </div>
+                    <div class="bg-purple-100 p-4 rounded-full">
+                        <i class="fas fa-envelope text-purple-600 text-2xl"></i>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-500 mt-2">
+                    <span id="new-contacts" class="font-semibold text-green-600">0</span> new
+                </p>
+            </div>
+
+            <!-- Total Appointments -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm">Total Appointments</p>
+                        <h3 id="total-appointments" class="text-3xl font-bold text-blue-600">0</h3>
+                    </div>
+                    <div class="bg-blue-100 p-4 rounded-full">
+                        <i class="fas fa-calendar-check text-blue-600 text-2xl"></i>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-500 mt-2">
+                    <span id="pending-appointments" class="font-semibold text-yellow-600">0</span> pending
+                </p>
+            </div>
+
+            <!-- Treatments -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm">Active Treatments</p>
+                        <h3 id="total-treatments" class="text-3xl font-bold text-green-600">0</h3>
+                    </div>
+                    <div class="bg-green-100 p-4 rounded-full">
+                        <i class="fas fa-tooth text-green-600 text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonials -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm">Testimonials</p>
+                        <h3 id="total-testimonials" class="text-3xl font-bold text-pink-600">0</h3>
+                    </div>
+                    <div class="bg-pink-100 p-4 rounded-full">
+                        <i class="fas fa-star text-pink-600 text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+            <!-- Recent Contacts -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-envelope text-purple-600 mr-2"></i>Recent Contacts
+                </h2>
+                <div id="recent-contacts" class="space-y-4">
+                    <p class="text-gray-500 text-center py-8">Loading...</p>
+                </div>
+            </div>
+
+            <!-- Upcoming Appointments -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-calendar-alt text-blue-600 mr-2"></i>Upcoming Appointments
+                </h2>
+                <div id="upcoming-appointments" class="space-y-4">
+                    <p class="text-gray-500 text-center py-8">Loading...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="mt-8 bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">
+                <i class="fas fa-bolt text-yellow-600 mr-2"></i>Quick Actions
+            </h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <a href="http://localhost:3000/index.html" target="_blank" class="bg-purple-100 hover:bg-purple-200 text-purple-700 p-4 rounded-lg text-center transition">
+                    <i class="fas fa-home text-2xl mb-2"></i>
+                    <p class="text-sm font-semibold">View Website</p>
+                </a>
+                <a href="contacts.html" class="bg-blue-100 hover:bg-blue-200 text-blue-700 p-4 rounded-lg text-center transition">
+                    <i class="fas fa-envelope text-2xl mb-2"></i>
+                    <p class="text-sm font-semibold">View All Contacts</p>
+                </a>
+                <a href="appointments.html" class="bg-green-100 hover:bg-green-200 text-green-700 p-4 rounded-lg text-center transition">
+                    <i class="fas fa-calendar text-2xl mb-2"></i>
+                    <p class="text-sm font-semibold">Manage Appointments</p>
+                </a>
+                <a href="settings.html" class="bg-pink-100 hover:bg-pink-200 text-pink-700 p-4 rounded-lg text-center transition">
+                    <i class="fas fa-cog text-2xl mb-2"></i>
+                    <p class="text-sm font-semibold">Settings</p>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Script -->
+    <script>
+        // Check authentication
+        const token = localStorage.getItem('adminToken');
+        const adminInfo = JSON.parse(localStorage.getItem('adminInfo') || '{}');
+
+        if (!token) {
+            window.location.href = 'login.html';
+        }
+
+        // Display admin name
+        document.getElementById('admin-name').textContent = `Welcome, ${adminInfo.name || 'Admin'}`;
+
+        // Logout function
+        document.getElementById('logout-btn').addEventListener('click', function() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('adminToken');
+                localStorage.removeItem('adminInfo');
+                window.location.href = 'login.html';
+            }
+        });
+
+        // Load dashboard data
+        async function loadDashboard() {
+            try {
+                const response = await fetch('http://localhost:4000/api/admin/dashboard');
+
+                const data = await response.json();
+
+                if (data.success && data.data) {
+                    const stats = data.data;
+                    console.log('📊 Dashboard stats received:', stats);
+                    
+                    // Update statistics
+                    document.getElementById('total-contacts').textContent = stats.totalContacts || 0;
+                    document.getElementById('new-contacts').textContent = stats.newContacts || 0;
+                    document.getElementById('total-appointments').textContent = stats.totalAppointments || 0;
+                    document.getElementById('pending-appointments').textContent = stats.pendingAppointments || 0;
+                    document.getElementById('total-treatments').textContent = stats.totalAppointments || 0;
+                    document.getElementById('total-testimonials').textContent = 0; // Fixed: testimonials not implemented yet
+
+                    // Display recent contacts
+                    const contactsDiv = document.getElementById('recent-contacts');
+                    console.log('📧 Recent contacts:', stats.recentContacts);
+                    if (stats.recentContacts && stats.recentContacts.length > 0) {
+                        contactsDiv.innerHTML = stats.recentContacts.map(contact => `
+                            <div class="border-l-4 border-purple-500 pl-4 py-2 mb-3">
+                                <p class="font-semibold text-gray-800">${contact.name}</p>
+                                <p class="text-sm text-gray-600">${contact.email}</p>
+                                <p class="text-xs text-gray-500">${new Date(contact.createdAt).toLocaleString()}</p>
+                            </div>
+                        `).join('');
+                    } else {
+                        contactsDiv.innerHTML = '<p class="text-gray-500 text-center py-4">No recent contacts</p>';
+                    }
+
+                    // Display recent appointments (backend returns recentAppointments, not upcomingAppointments)
+                    const appointmentsDiv = document.getElementById('upcoming-appointments');
+                    console.log('📅 Recent appointments:', stats.recentAppointments);
+                    if (stats.recentAppointments && stats.recentAppointments.length > 0) {
+                        appointmentsDiv.innerHTML = stats.recentAppointments.map(apt => `
+                            <div class="border-l-4 border-blue-500 pl-4 py-2 mb-3">
+                                <p class="font-semibold text-gray-800">${apt.name}</p>
+                                <p class="text-sm text-gray-600">${new Date(apt.date).toLocaleDateString()} at ${apt.time}</p>
+                                <p class="text-xs text-gray-500">${apt.treatment}</p>
+                            </div>
+                        `).join('');
+                    } else {
+                        appointmentsDiv.innerHTML = '<p class="text-gray-500 text-center py-4">No recent appointments</p>';
+                    }
+                } else {
+                    if (response.status === 401) {
+                        localStorage.removeItem('adminToken');
+                        localStorage.removeItem('adminInfo');
+                        window.location.href = 'login.html';
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+            }
+        }
+
+        // Load dashboard on page load
+        loadDashboard();
+
+        // Refresh every 30 seconds
+        setInterval(loadDashboard, 30000);
+    </script>
+</body>
+</html>
+

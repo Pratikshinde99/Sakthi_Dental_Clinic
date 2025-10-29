@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - Sakthi Dental Clinic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Dark mode styles */
+        body.dark {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+        body.dark nav {
+            background-color: #2d3748;
+        }
+        body.dark .bg-white {
+            background-color: #2d3748 !important;
+        }
+        body.dark .bg-gray-50 {
+            background-color: #1a202c !important;
+        }
+        body.dark .text-gray-800 {
+            color: #e2e8f0 !important;
+        }
+        body.dark .text-gray-600 {
+            color: #cbd5e0 !important;
+        }
+        body.dark .text-gray-700 {
+            color: #e2e8f0 !important;
+        }
+        body.dark footer {
+            background-color: #1a202c;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <img src="/assets/images/SDC Logo.png" alt="Logo" class="h-12">
+                    <h1 class="text-2xl font-bold text-purple-600">Sakthi Dental Clinic</h1>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="index.html" class="text-gray-600 hover:text-purple-600">Home</a>
+                    <a href="about.html" class="text-gray-600 hover:text-purple-600">About</a>
+                    <a href="treatments.html" class="text-gray-600 hover:text-purple-600">Treatments</a>
+                    <a href="contact.html" class="text-gray-600 hover:text-purple-600">Contact</a>
+                    <a href="appointment.html" class="text-purple-600 font-semibold">Book Appointment</a>
+                </div>
+                <button id="theme-toggle" class="p-2 rounded-lg hover:bg-gray-100">
+                    <i class="fas fa-moon text-gray-600"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-12">
+        <div class="max-w-2xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <i class="fas fa-calendar-check text-6xl text-purple-600 mb-4"></i>
+                <h1 class="text-4xl font-bold text-gray-800 mb-2">Book Your Appointment</h1>
+                <p class="text-gray-600">Fill the form below - Data saves to MongoDB & Admin can view it!</p>
+            </div>
+
+            <!-- Message Box -->
+            <div id="messageBox" style="display: none;" class="mb-6 p-6 rounded-lg"></div>
+
+            <!-- Appointment Form -->
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <form id="appointmentForm">
+                    <!-- Name -->
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-semibold mb-2">
+                            <i class="fas fa-user text-purple-600 mr-2"></i>Full Name *
+                        </label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name"
+                            required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600"
+                            placeholder="Enter your full name"
+                        >
+                    </div>
+
+                    <!-- Email -->
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-semibold mb-2">
+                            <i class="fas fa-envelope text-purple-600 mr-2"></i>Email Address *
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email"
+                            required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600"
+                            placeholder="your.email@example.com"
+                        >
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-semibold mb-2">
+                            <i class="fas fa-phone text-purple-600 mr-2"></i>Phone Number *
+                        </label>
+                        <input 
+                            type="tel" 
+                            id="phone" 
+                            name="phone"
+                            required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600"
+                            placeholder="1234567890"
+                        >
+                    </div>
+
+                    <!-- Date -->
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-semibold mb-2">
+                            <i class="fas fa-calendar text-purple-600 mr-2"></i>Preferred Date *
+                        </label>
+                        <input 
+                            type="date" 
+                            id="date" 
+                            name="date"
+                            required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600"
+                        >
+                    </div>
+
+                    <!-- Time -->
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-semibold mb-2">
+                            <i class="fas fa-clock text-purple-600 mr-2"></i>Preferred Time *
+                        </label>
+                        <select 
+                            id="time" 
+                            name="time"
+                            required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600"
+                        >
+                            <option value="">Select time</option>
+                            <option value="09:00 AM">09:00 AM</option>
+                            <option value="10:00 AM">10:00 AM</option>
+                            <option value="11:00 AM">11:00 AM</option>
+                            <option value="12:00 PM">12:00 PM</option>
+                            <option value="02:00 PM">02:00 PM</option>
+                            <option value="03:00 PM">03:00 PM</option>
+                            <option value="04:00 PM">04:00 PM</option>
+                            <option value="05:00 PM">05:00 PM</option>
+                        </select>
+                    </div>
+
+                    <!-- Treatment -->
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-semibold mb-2">
+                            <i class="fas fa-tooth text-purple-600 mr-2"></i>Treatment Type *
+                        </label>
+                        <select 
+                            id="treatment" 
+                            name="treatment"
+                            required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600"
+                        >
+                            <option value="">Select treatment</option>
+                            <option value="General Consultation">General Consultation</option>
+                            <option value="Teeth Cleaning">Teeth Cleaning</option>
+                            <option value="Teeth Whitening">Teeth Whitening</option>
+                            <option value="Root Canal">Root Canal</option>
+                            <option value="Dental Implants">Dental Implants</option>
+                            <option value="Orthodontics">Orthodontics</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Message -->
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-semibold mb-2">
+                            <i class="fas fa-comment text-purple-600 mr-2"></i>Additional Information
+                        </label>
+                        <textarea 
+                            id="message" 
+                            name="message"
+                            rows="4"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600"
+                            placeholder="Any specific concerns or requirements..."
+                        ></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button 
+                        type="submit" 
+                        id="submitBtn"
+                        class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-4 px-6 rounded-lg font-semibold text-lg hover:from-purple-700 hover:to-pink-700 transition shadow-lg"
+                    >
+                        <i class="fas fa-calendar-check mr-2"></i>Book Appointment
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2024 Sakthi Dental Clinic. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        console.log('✅ Appointment page loaded - FINAL VERSION');
+
+        // Set minimum date to today
+        const dateInput = document.getElementById('date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+
+        // Get form elements
+        const form = document.getElementById('appointmentForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const messageBox = document.getElementById('messageBox');
+
+        // Form submission
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            console.log('🚀 Form submitted!');
+
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                date: document.getElementById('date').value,
+                time: document.getElementById('time').value,
+                treatment: document.getElementById('treatment').value,
+                message: document.getElementById('message').value.trim()
+            };
+
+            console.log('📋 Form data:', formData);
+
+            // Disable button
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Booking...';
+            messageBox.style.display = 'none';
+
+            try {
+                console.log('📤 Sending to API: http://localhost:3000/api/appointments');
+
+                const response = await fetch('http://localhost:3000/api/appointments', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                console.log('📥 Response status:', response.status);
+
+                const data = await response.json();
+                console.log('📥 Response data:', data);
+
+                messageBox.style.display = 'block';
+
+                if (data.success) {
+                    console.log('✅ SUCCESS!');
+                    
+                    messageBox.className = 'mb-6 p-6 rounded-lg bg-green-100 text-green-800 border-2 border-green-300';
+                    messageBox.innerHTML = `
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-4xl mr-4"></i>
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-bold mb-2">✅ Appointment Booked Successfully!</h3>
+                                <p class="mb-3">${data.message}</p>
+                                <div class="bg-white bg-opacity-50 p-4 rounded-lg">
+                                    <p class="font-semibold mb-2">📋 Your Appointment Details:</p>
+                                    <p><strong>ID:</strong> ${data.data.id || data.data._id}</p>
+                                    <p><strong>Name:</strong> ${data.data.name}</p>
+                                    <p><strong>Email:</strong> ${data.data.email}</p>
+                                    <p><strong>Phone:</strong> ${data.data.phone}</p>
+                                    <p><strong>Date:</strong> ${new Date(data.data.date).toLocaleDateString()}</p>
+                                    <p><strong>Time:</strong> ${data.data.time}</p>
+                                    <p><strong>Treatment:</strong> ${data.data.treatment}</p>
+                                    <p><strong>Status:</strong> <span class="text-yellow-600 font-semibold">${data.data.status}</span></p>
+                                </div>
+                                <p class="mt-4 text-sm">
+                                    ✅ Saved to MongoDB<br>
+                                    ✅ Admin can view this appointment<br>
+                                    ✅ We will contact you soon!
+                                </p>
+                            </div>
+                        </div>
+                    `;
+
+                    // Reset form
+                    form.reset();
+                    dateInput.min = today;
+                    
+                    // Scroll to message
+                    messageBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                } else {
+                    console.error('❌ Failed:', data.message);
+                    
+                    messageBox.className = 'mb-6 p-6 rounded-lg bg-red-100 text-red-800 border-2 border-red-300';
+                    messageBox.innerHTML = `
+                        <div class="flex items-start">
+                            <i class="fas fa-exclamation-circle text-4xl mr-4"></i>
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">❌ Booking Failed</h3>
+                                <p>${data.message}</p>
+                            </div>
+                        </div>
+                    `;
+                    
+                    messageBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+
+            } catch (error) {
+                console.error('❌ Error:', error);
+                
+                messageBox.style.display = 'block';
+                messageBox.className = 'mb-6 p-6 rounded-lg bg-red-100 text-red-800 border-2 border-red-300';
+                messageBox.innerHTML = `
+                    <div class="flex items-start">
+                        <i class="fas fa-exclamation-triangle text-4xl mr-4"></i>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">❌ Connection Error</h3>
+                            <p>Unable to connect to server. Please check if the server is running.</p>
+                            <p class="text-sm mt-2">Error: ${error.message}</p>
+                        </div>
+                    </div>
+                `;
+                
+                messageBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } finally {
+                // Re-enable button
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-calendar-check mr-2"></i>Book Appointment';
+            }
+        });
+
+        console.log('✅ Form ready!');
+
+        // Dark mode toggle (inline to avoid conflicts)
+        const themeToggle = document.getElementById('theme-toggle');
+        if (themeToggle) {
+            themeToggle.addEventListener('click', function() {
+                document.body.classList.toggle('dark');
+                const icon = this.querySelector('i');
+                if (document.body.classList.contains('dark')) {
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                } else {
+                    icon.classList.remove('fa-sun');
+                    icon.classList.add('fa-moon');
+                }
+            });
+        }
+    </script>
+
+    <!-- script.js DISABLED to prevent form handler conflicts -->
+</body>
+</html>

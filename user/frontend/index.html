@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sakthi Dental Clinic - Specialized Dental Care for Women, Children & Families in Hosur">
+    <title>Sakthi Dental Clinic - Expert Dental Care in Hosur</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <img src="../assets/images/SDC Logo.png" alt="Sakthi Dental Clinic Logo" class="h-12 w-auto">
+                    <h1 class="text-2xl font-bold text-purple-600">Sakthi Dental Clinic</h1>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <ul class="hidden md:flex space-x-8 items-center">
+                    <li><a href="index.html" class="text-gray-700 hover:text-purple-600 transition">Home</a></li>
+                    <li><a href="about.html" class="text-gray-700 hover:text-purple-600 transition">About Us</a></li>
+                    <li><a href="treatments.html" class="text-gray-700 hover:text-purple-600 transition">Treatments</a></li>
+                    <li><a href="faqs.html" class="text-gray-700 hover:text-purple-600 transition">FAQs</a></li>
+                    <li><a href="contact.html" class="text-gray-700 hover:text-purple-600 transition">Contact</a></li>
+                    <li><a href="appointment.html" class="bg-purple-600 text-white px-6 py-2 rounded-full hover:bg-purple-700 transition">Book Appointment</a></li>
+                    <!-- Dark Mode Toggle -->
+                    <li>
+                        <button id="theme-toggle" class="text-gray-700 hover:text-purple-600 transition p-2" aria-label="Toggle Dark Mode">
+                            <i class="fas fa-moon text-xl"></i>
+                        </button>
+                    </li>
+                </ul>
+                
+                <!-- Mobile Menu Button & Theme Toggle -->
+                <div class="md:hidden flex items-center space-x-3">
+                    <button id="theme-toggle-mobile" class="text-gray-700 p-2" aria-label="Toggle Dark Mode">
+                        <i class="fas fa-moon text-xl"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="text-gray-700">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
+                <ul class="space-y-3">
+                    <li><a href="index.html" class="block text-gray-700 hover:text-purple-600 transition">Home</a></li>
+                    <li><a href="about.html" class="block text-gray-700 hover:text-purple-600 transition">About Us</a></li>
+                    <li><a href="treatments.html" class="block text-gray-700 hover:text-purple-600 transition">Treatments</a></li>
+                    <li><a href="faqs.html" class="block text-gray-700 hover:text-purple-600 transition">FAQs</a></li>
+                    <li><a href="contact.html" class="block text-gray-700 hover:text-purple-600 transition">Contact</a></li>
+                    <li><a href="appointment.html" class="block bg-purple-600 text-white px-6 py-2 rounded-full hover:bg-purple-700 transition text-center">Book Appointment</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section pt-24 pb-16 bg-gradient-to-br from-purple-50 to-pink-50 min-h-screen flex items-center">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="md:w-1/2 mb-8 md:mb-0">
+                    <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mb-6">Specialized Dental Care for Women, Children & Families</h2>
+                    <p class="text-lg md:text-xl text-gray-600 mb-8">Experience compassionate, expert-led dental services tailored to your needs—all in a modern and welcoming environment.</p>
+                    <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4">
+                        <a href="appointment.html" class="bg-purple-600 text-white px-8 py-3 rounded-full hover:bg-purple-700 transition font-semibold">Book Appointment</a>
+                        <a href="contact.html" class="bg-pink-500 text-white px-8 py-3 rounded-full hover:bg-pink-600 transition text-center">Emergency Dental Support</a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center md:justify-end">
+                    <div class="relative w-full max-w-2xl">
+                        <!-- Image Slider -->
+                        <div id="banner-slider" class="relative overflow-hidden rounded-2xl shadow-2xl">
+                            <div class="slider-container flex transition-transform duration-500 ease-in-out">
+                                <img src="../assets/images/banner-images/Banner-Img-1.jpg" alt="Sakthi Dental Clinic - Clinic View" class="w-full h-auto flex-shrink-0 object-cover">
+                                <img src="../assets/images/banner-images/Banner-Img-2.jpg" alt="Sakthi Dental Clinic - Treatment Room" class="w-full h-auto flex-shrink-0 object-cover">
+                                <img src="../assets/images/banner-images/Banner-Img-3.jpg" alt="Sakthi Dental Clinic - Dental Care" class="w-full h-auto flex-shrink-0 object-cover">
+                            </div>
+                            <!-- Navigation Dots -->
+                            <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                                <button class="slider-dot w-3 h-3 rounded-full bg-white opacity-50 hover:opacity-100 transition" data-slide="0"></button>
+                                <button class="slider-dot w-3 h-3 rounded-full bg-white opacity-50 hover:opacity-100 transition" data-slide="1"></button>
+                                <button class="slider-dot w-3 h-3 rounded-full bg-white opacity-50 hover:opacity-100 transition" data-slide="2"></button>
+                            </div>
+                            <!-- Previous Button -->
+                            <button id="prev-slide" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-70 hover:bg-opacity-100 text-purple-600 rounded-full p-2 transition">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <!-- Next Button -->
+                            <button id="next-slide" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-70 hover:bg-opacity-100 text-purple-600 rounded-full p-2 transition">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Assurance Banner -->
+    <section class="bg-purple-600 text-white py-6">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-2xl font-semibold">You are always in safe hands. We are ready to help, anytime.</h3>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">Why Choose Sakthi Dental Clinic?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center p-6 rounded-lg hover:shadow-lg transition">
+                    <div class="bg-purple-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-hospital text-purple-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">All-in-One Care</h3>
+                    <p class="text-gray-600">From general dentistry to specialized treatments, everything under one roof.</p>
+                </div>
+                <div class="text-center p-6 rounded-lg hover:shadow-lg transition">
+                    <div class="bg-purple-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-user-md text-purple-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Experienced Doctors</h3>
+                    <p class="text-gray-600">Our dentists are professionally trained and committed to personalized patient care.</p>
+                </div>
+                <div class="text-center p-6 rounded-lg hover:shadow-lg transition">
+                    <div class="bg-purple-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-heart text-purple-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Patient-Centric Approach</h3>
+                    <p class="text-gray-600">We prioritize comfort, safety, and transparency in every treatment we offer.</p>
+                </div>
+                <div class="text-center p-6 rounded-lg hover:shadow-lg transition">
+                    <div class="bg-purple-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-laptop-medical text-purple-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Technology-Driven Services</h3>
+                    <p class="text-gray-600">Modern tools and equipment ensure precision and safety.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Treatments Section -->
+    <section class="py-16 bg-gradient-to-br from-purple-50 to-pink-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-4">Explore Our Services</h2>
+            <p class="text-center text-gray-600 mb-12">Comprehensive dental solutions for your entire family</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Treatment Card 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-tooth text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Tooth Extraction</h3>
+                    <p class="text-gray-600">Safe and painless removal of impacted or decayed teeth.</p>
+                </div>
+                <!-- Treatment Card 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-teeth text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Artificial Complete Denture</h3>
+                    <p class="text-gray-600">Full mouth replacement to restore confidence and function.</p>
+                </div>
+                <!-- Treatment Card 3 -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-fill-drip text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Tooth Filling</h3>
+                    <p class="text-gray-600">Composite fillings for cavity treatment and tooth restoration.</p>
+                </div>
+                <!-- Treatment Card 4 -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-broom text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Teeth Cleaning or Scaling</h3>
+                    <p class="text-gray-600">Preventive care to remove plaque and protect gums.</p>
+                </div>
+                <!-- Treatment Card 5 -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-smile-beam text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Bleaching</h3>
+                    <p class="text-gray-600">Cosmetic whitening treatments for a brighter smile.</p>
+                </div>
+                <!-- Treatment Card 6 -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-teeth-open text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Orthodontic Treatment</h3>
+                    <p class="text-gray-600">Braces and aligners to straighten and align teeth.</p>
+                </div>
+            </div>
+            <div class="text-center mt-10">
+                <a href="treatments.html" class="bg-purple-600 text-white px-8 py-3 rounded-full hover:bg-purple-700 transition inline-block">View Full List of Treatments</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">What Our Patients Say</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-purple-600 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-xl">M</div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold text-gray-800">Manisha M</h4>
+                            <div class="text-yellow-500">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"The doctors are extremely kind and attentive. My braces treatment is progressing really well. 5/5."</p>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-purple-600 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-xl">A</div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold text-gray-800">Mr. Arun Kumar</h4>
+                            <div class="text-yellow-500">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"I got my teeth cleaned and whitened here, and the results were amazing. The staff is so humble and professional. I've recommended Sakthi Dental Clinic to my entire family."</p>
+                </div>
+                <!-- Testimonial 3 -->
+                <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-purple-600 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-xl">R</div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold text-gray-800">Mrs. Revathi S.</h4>
+                            <div class="text-yellow-500">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Their attention to detail is outstanding. My daughter needed braces and the entire process from consultation to regular follow ups has been so smooth. Really grateful for their care."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clinic Amenities Section -->
+    <section class="py-16 bg-gradient-to-br from-purple-50 to-pink-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">Clinic Facilities</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <img src="../assets/images/aminities-icons/Icon-city-center.png" alt="Central Location" class="w-12 h-12 mx-auto mb-3">
+                    <p class="text-gray-700 font-semibold">Convenient Central Location</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <img src="../assets/images/aminities-icons/Icon-parking.png" alt="Parking" class="w-12 h-12 mx-auto mb-3">
+                    <p class="text-gray-700 font-semibold">Hassle-free Parking</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <img src="../assets/images/aminities-icons/Icon-doctors.png" alt="Doctors Available" class="w-12 h-12 mx-auto mb-3">
+                    <p class="text-gray-700 font-semibold">Doctors Available Daily<br>(9 AM – 9 PM)</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <img src="../assets/images/aminities-icons/Icon-pickup.png" alt="Pickup Service" class="w-12 h-12 mx-auto mb-3">
+                    <p class="text-gray-700 font-semibold">Pickup & Drop-off Support</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <img src="../assets/images/aminities-icons/Icon-wheel-chair.png" alt="Wheelchair Access" class="w-12 h-12 mx-auto mb-3">
+                    <p class="text-gray-700 font-semibold">Wheelchair Access</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- About -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <img src="../assets/images/SDC Logo.png" alt="Sakthi Dental Clinic Logo" class="h-10 w-auto">
+                        <h3 class="text-xl font-bold">Sakthi Dental Clinic</h3>
+                    </div>
+                    <p class="text-gray-400">Specialized dental care for women, children & families in Hosur.</p>
+                </div>
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-purple-400 transition">Home</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-purple-400 transition">About Us</a></li>
+                        <li><a href="treatments.html" class="text-gray-400 hover:text-purple-400 transition">Treatments</a></li>
+                        <li><a href="faqs.html" class="text-gray-400 hover:text-purple-400 transition">FAQs</a></li>
+                        <li><a href="privacy.html" class="text-gray-400 hover:text-purple-400 transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <!-- Services -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Key Treatments</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Dental Implants</li>
+                        <li>Orthodontic Braces</li>
+                        <li>Root Canal Therapy</li>
+                        <li>Teeth Whitening</li>
+                        <li>Pediatric Dentistry</li>
+                    </ul>
+                </div>
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Us</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><i class="fas fa-map-marker-alt text-purple-400"></i> B2/8, SBM Layout, Anthivadi, Hosur, Tamil Nadu 635109</li>
+                        <li><i class="fas fa-envelope text-purple-400"></i> info@sakthidentalclinic.in</li>
+                        <li><i class="fas fa-phone text-purple-400"></i> +91 9862890897<br>+91 9363298118</li>
+                    </ul>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-400 hover:text-purple-400 transition"><i class="fab fa-facebook text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-purple-400 transition"><i class="fab fa-instagram text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-purple-400 transition"><i class="fab fa-youtube text-2xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+                <p>&copy; 2024 Sakthi Dental Clinic. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,11 @@
+{
+  "name": "sakthi-dental-shared",
+  "version": "1.0.0",
+  "description": "Shared models and config for Sakthi Dental Clinic",
+  "main": "index.js",
+  "dependencies": {
+    "mongoose": "^7.5.0",
+    "bcryptjs": "^2.4.3",
+    "nodemailer": "^6.9.4"
+  }
+}

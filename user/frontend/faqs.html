@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Frequently Asked Questions about dental care at Sakthi Dental Clinic">
+    <title>FAQs - Sakthi Dental Clinic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .faq-answer {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body class="font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <img src="../assets/images/SDC Logo.png" alt="Sakthi Dental Clinic Logo" class="h-12 w-auto">
+                    <h1 class="text-2xl font-bold text-purple-600">Sakthi Dental Clinic</h1>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <ul class="hidden md:flex space-x-8 items-center">
+                    <li><a href="index.html" class="text-gray-700 hover:text-purple-600 transition">Home</a></li>
+                    <li><a href="about.html" class="text-gray-700 hover:text-purple-600 transition">About Us</a></li>
+                    <li><a href="treatments.html" class="text-gray-700 hover:text-purple-600 transition">Treatments</a></li>
+                    <li><a href="faqs.html" class="text-purple-600 font-semibold">FAQs</a></li>
+                    <li><a href="contact.html" class="text-gray-700 hover:text-purple-600 transition">Contact</a></li>
+                    <li><a href="appointment.html" class="bg-purple-600 text-white px-6 py-2 rounded-full hover:bg-purple-700 transition">Book Appointment</a></li>
+                    <!-- Dark Mode Toggle -->
+                    <li>
+                        <button id="theme-toggle" class="text-gray-700 hover:text-purple-600 transition p-2" aria-label="Toggle Dark Mode">
+                            <i class="fas fa-moon text-xl"></i>
+                        </button>
+                    </li>
+                </ul>
+                
+                <!-- Mobile Menu Button & Theme Toggle -->
+                <div class="md:hidden flex items-center space-x-3">
+                    <button id="theme-toggle-mobile" class="text-gray-700 p-2" aria-label="Toggle Dark Mode">
+                        <i class="fas fa-moon text-xl"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="text-gray-700">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
+                <ul class="space-y-3">
+                    <li><a href="index.html" class="block text-gray-700 hover:text-purple-600 transition">Home</a></li>
+                    <li><a href="about.html" class="block text-gray-700 hover:text-purple-600 transition">About Us</a></li>
+                    <li><a href="treatments.html" class="block text-gray-700 hover:text-purple-600 transition">Treatments</a></li>
+                    <li><a href="faqs.html" class="block text-purple-600 font-semibold">FAQs</a></li>
+                    <li><a href="contact.html" class="block text-gray-700 hover:text-purple-600 transition">Contact</a></li>
+                    <li><a href="appointment.html" class="block bg-purple-600 text-white px-6 py-2 rounded-full hover:bg-purple-700 transition text-center">Book Appointment</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-16 bg-gradient-to-br from-purple-50 to-pink-50">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Frequently Asked Questions</h2>
+            <p class="text-xl text-gray-600">Find answers to common dental care questions</p>
+        </div>
+    </section>
+
+    <!-- FAQs Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <!-- FAQ 1 -->
+            <div class="mb-8 bg-white rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                <button class="faq-question w-full text-left p-6 flex justify-between items-center hover:bg-purple-50 transition-colors rounded-t-xl">
+                    <h3 class="text-lg font-semibold text-gray-800 pr-4 flex-1">Can medication completely relieve tooth pain?</h3>
+                    <i class="fas fa-chevron-down text-purple-600 text-xl flex-shrink-0"></i>
+                </button>
+                <div class="faq-answer px-8 pb-8 pt-4">
+                    <div class="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-600">
+                        <p class="text-gray-700 leading-loose text-base">Not entirely. While medications may offer short-term relief, long-lasting relief requires identifying and treating the root cause of the pain through professional dental care.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="mb-8 bg-white rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                <button class="faq-question w-full text-left p-6 flex justify-between items-center hover:bg-purple-50 transition-colors rounded-t-xl">
+                    <h3 class="text-lg font-semibold text-gray-800 pr-4 flex-1">Does teeth scaling cause enamel damage, sensitivity, or gaps between teeth?</h3>
+                    <i class="fas fa-chevron-down text-purple-600 text-xl flex-shrink-0"></i>
+                </button>
+                <div class="faq-answer px-8 pb-8 pt-4">
+                    <div class="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-600">
+                        <p class="text-gray-700 leading-loose text-base">No. Scaling safely removes plaque and tartar from teeth and below the gum line. It doesn't damage enamel or create gaps. Some temporary sensitivity may occur, but it usually subsides as gums heal and reattach to the teeth.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="mb-8 bg-white rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                <button class="faq-question w-full text-left p-6 flex justify-between items-center hover:bg-purple-50 transition-colors rounded-t-xl">
+                    <h3 class="text-lg font-semibold text-gray-800 pr-4 flex-1">Can fluorosis stains be removed through scaling?</h3>
+                    <i class="fas fa-chevron-down text-purple-600 text-xl flex-shrink-0"></i>
+                </button>
+                <div class="faq-answer px-8 pb-8 pt-4">
+                    <div class="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-600">
+                        <p class="text-gray-700 leading-loose text-base">Scaling can remove surface (extrinsic) stains but not fluorosis, which is an internal (intrinsic) stain. Fluorosis may require treatments like bleaching, veneers, or crowns for cosmetic improvement.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="mb-8 bg-white rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                <button class="faq-question w-full text-left p-6 flex justify-between items-center hover:bg-purple-50 transition-colors rounded-t-xl">
+                    <h3 class="text-lg font-semibold text-gray-800 pr-4 flex-1">Can painful teeth be treated with fillings?</h3>
+                    <i class="fas fa-chevron-down text-purple-600 text-xl flex-shrink-0"></i>
+                </button>
+                <div class="faq-answer px-8 pb-8 pt-4">
+                    <div class="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-600">
+                        <p class="text-gray-700 leading-loose text-base">Not always. If the cavity has reached the pulp—the innermost layer of the tooth—simple filling won't help. In such cases, root canal treatment or tooth extraction might be necessary. Fillings are effective only when the damage is limited to the outer layers (enamel and dentin).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ 5 -->
+            <div class="mb-8 bg-white rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                <button class="faq-question w-full text-left p-6 flex justify-between items-center hover:bg-purple-50 transition-colors rounded-t-xl">
+                    <h3 class="text-lg font-semibold text-gray-800 pr-4 flex-1">Is placing a cap or crown necessary after root canal treatment (RCT)?</h3>
+                    <i class="fas fa-chevron-down text-purple-600 text-xl flex-shrink-0"></i>
+                </button>
+                <div class="faq-answer px-8 pb-8 pt-4">
+                    <div class="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-600">
+                        <p class="text-gray-700 leading-loose text-base">Yes. A crown is recommended after RCT to protect the treated tooth, which may be weaker due to decay. It prevents fractures and adds durability, especially during chewing.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ 6 -->
+            <div class="mb-8 bg-white rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                <button class="faq-question w-full text-left p-6 flex justify-between items-center hover:bg-purple-50 transition-colors rounded-t-xl">
+                    <h3 class="text-lg font-semibold text-gray-800 pr-4 flex-1">Can milk teeth need root canal treatment (RCT)?</h3>
+                    <i class="fas fa-chevron-down text-purple-600 text-xl flex-shrink-0"></i>
+                </button>
+                <div class="faq-answer px-8 pb-8 pt-4">
+                    <div class="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-600">
+                        <p class="text-gray-700 leading-loose text-base">Yes. If a milk tooth has a deep cavity and is likely to remain in the mouth for some time, an RCT can preserve it and prevent infection or early loss.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ 7 -->
+            <div class="mb-8 bg-white rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                <button class="faq-question w-full text-left p-6 flex justify-between items-center hover:bg-purple-50 transition-colors rounded-t-xl">
+                    <h3 class="text-lg font-semibold text-gray-800 pr-4 flex-1">How can I maintain good oral hygiene?</h3>
+                    <i class="fas fa-chevron-down text-purple-600 text-xl flex-shrink-0"></i>
+                </button>
+                <div class="faq-answer px-8 pb-8 pt-4">
+                    <div class="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-600">
+                        <p class="text-gray-700 leading-loose text-base">Brush your teeth twice daily with proper technique, rinse after meals, floss regularly, and schedule routine check-ups with your dentist to maintain healthy teeth and gums.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ 8 -->
+            <div class="mb-8 bg-white rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                <button class="faq-question w-full text-left p-6 flex justify-between items-center hover:bg-purple-50 transition-colors rounded-t-xl">
+                    <h3 class="text-lg font-semibold text-gray-800 pr-4 flex-1">What is the best age to get braces?</h3>
+                    <i class="fas fa-chevron-down text-purple-600 text-xl flex-shrink-0"></i>
+                </button>
+                <div class="faq-answer px-8 pb-8 pt-4">
+                    <div class="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-600">
+                        <p class="text-gray-700 leading-loose text-base">Braces are most effective between ages 12 and 14, when the jaw and teeth are still developing. However, some cases may benefit from earlier intervention depending on the condition.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ 9 -->
+            <div class="mb-8 bg-white rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                <button class="faq-question w-full text-left p-6 flex justify-between items-center hover:bg-purple-50 transition-colors rounded-t-xl">
+                    <h3 class="text-lg font-semibold text-gray-800 pr-4 flex-1">Do all wisdom teeth need to be removed?</h3>
+                    <i class="fas fa-chevron-down text-purple-600 text-xl flex-shrink-0"></i>
+                </button>
+                <div class="faq-answer px-8 pb-8 pt-4">
+                    <div class="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-600">
+                        <p class="text-gray-700 leading-loose text-base">No. Wisdom teeth only require removal if they are impacted, infected, or causing pain due to crowding or damage to adjacent teeth.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ 10 -->
+            <div class="mb-8 bg-white rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                <button class="faq-question w-full text-left p-6 flex justify-between items-center hover:bg-purple-50 transition-colors rounded-t-xl">
+                    <h3 class="text-lg font-semibold text-gray-800 pr-4 flex-1">Is it important to replace missing teeth after extraction?</h3>
+                    <i class="fas fa-chevron-down text-purple-600 text-xl flex-shrink-0"></i>
+                </button>
+                <div class="faq-answer px-8 pb-8 pt-4">
+                    <div class="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-600">
+                        <p class="text-gray-700 leading-loose text-base">Yes. Replacing extracted teeth helps maintain proper bite alignment and prevents adjacent teeth from shifting, which can affect chewing and overall oral function.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ 11 -->
+            <div class="mb-8 bg-white rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                <button class="faq-question w-full text-left p-6 flex justify-between items-center hover:bg-purple-50 transition-colors rounded-t-xl">
+                    <h3 class="text-lg font-semibold text-gray-800 pr-4 flex-1">What are the benefits of dental implants?</h3>
+                    <i class="fas fa-chevron-down text-purple-600 text-xl flex-shrink-0"></i>
+                </button>
+                <div class="faq-answer px-8 pb-8 pt-4">
+                    <div class="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-600">
+                        <p class="text-gray-700 leading-loose text-base">Dental implants restore both the appearance and functionality of missing teeth. They provide a stable, natural-looking solution that can improve confidence and overall quality of life.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ 12 -->
+            <div class="mb-8 bg-white rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                <button class="faq-question w-full text-left p-6 flex justify-between items-center hover:bg-purple-50 transition-colors rounded-t-xl">
+                    <h3 class="text-lg font-semibold text-gray-800 pr-4 flex-1">Which type of toothbrush and toothpaste should I use?</h3>
+                    <i class="fas fa-chevron-down text-purple-600 text-xl flex-shrink-0"></i>
+                </button>
+                <div class="faq-answer px-8 pb-8 pt-4">
+                    <div class="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-600">
+                        <p class="text-gray-700 leading-loose text-base">Use a soft or medium-bristled toothbrush with a small head for better reach. Choose a non-abrasive fluoride toothpaste and replace your toothbrush every three months for optimal hygiene.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ 13 -->
+            <div class="mb-8 bg-white rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                <button class="faq-question w-full text-left p-6 flex justify-between items-center hover:bg-purple-50 transition-colors rounded-t-xl">
+                    <h3 class="text-lg font-semibold text-gray-800 pr-4 flex-1">What causes tooth sensitivity?</h3>
+                    <i class="fas fa-chevron-down text-purple-600 text-xl flex-shrink-0"></i>
+                </button>
+                <div class="faq-answer px-8 pb-8 pt-4">
+                    <div class="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-600">
+                        <p class="text-gray-700 leading-loose text-base">Tooth sensitivity can result from enamel wear (due to attrition or abrasion), tooth decay, exposed tooth roots, or hairline cracks in the teeth.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ 14 -->
+            <div class="mb-8 bg-white rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                <button class="faq-question w-full text-left p-6 flex justify-between items-center hover:bg-purple-50 transition-colors rounded-t-xl">
+                    <h3 class="text-lg font-semibold text-gray-800 pr-4 flex-1">How often should I see a dentist?</h3>
+                    <i class="fas fa-chevron-down text-purple-600 text-xl flex-shrink-0"></i>
+                </button>
+                <div class="faq-answer px-8 pb-8 pt-4">
+                    <div class="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-600">
+                        <p class="text-gray-700 leading-loose text-base">Visiting your dentist every six months is recommended for routine check-ups, professional cleaning, and preventive care to maintain good oral health.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-purple-600 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Still Have Questions?</h2>
+            <p class="text-xl mb-8">Our friendly team is here to help. Get in touch with us today!</p>
+            <a href="contact.html" class="bg-white text-purple-600 px-8 py-3 rounded-full hover:bg-gray-100 transition inline-block font-semibold">Contact Us</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- About -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <img src="../assets/images/SDC Logo.png" alt="Sakthi Dental Clinic Logo" class="h-10 w-auto">
+                        <h3 class="text-xl font-bold">Sakthi Dental Clinic</h3>
+                    </div>
+                    <p class="text-gray-400">Specialized dental care for women, children & families in Hosur.</p>
+                </div>
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-purple-400 transition">Home</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-purple-400 transition">About Us</a></li>
+                        <li><a href="treatments.html" class="text-gray-400 hover:text-purple-400 transition">Treatments</a></li>
+                        <li><a href="faqs.html" class="text-gray-400 hover:text-purple-400 transition">FAQs</a></li>
+                        <li><a href="privacy.html" class="text-gray-400 hover:text-purple-400 transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <!-- Services -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Key Treatments</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Dental Implants</li>
+                        <li>Orthodontic Braces</li>
+                        <li>Root Canal Therapy</li>
+                        <li>Teeth Whitening</li>
+                        <li>Pediatric Dentistry</li>
+                    </ul>
+                </div>
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Us</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><i class="fas fa-map-marker-alt text-purple-400"></i> B2/8, SBM Layout, Anthivadi, Hosur, Tamil Nadu 635109</li>
+                        <li><i class="fas fa-envelope text-purple-400"></i> info@sakthidentalclinic.in</li>
+                        <li><i class="fas fa-phone text-purple-400"></i> +91 9862890897<br>+91 9363298118</li>
+                    </ul>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-400 hover:text-purple-400 transition"><i class="fab fa-facebook text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-purple-400 transition"><i class="fab fa-instagram text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-purple-400 transition"><i class="fab fa-youtube text-2xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+                <p>&copy; 2024 Sakthi Dental Clinic. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

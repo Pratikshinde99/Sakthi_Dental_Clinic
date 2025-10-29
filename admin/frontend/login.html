@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Sakthi Dental Clinic</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gradient-to-br from-purple-50 to-pink-50 min-h-screen flex items-center justify-center">
+    
+    <!-- Admin Login Container -->
+    <div class="container mx-auto px-4 py-8">
+        <div class="max-w-md mx-auto">
+            
+            <!-- Logo and Title -->
+            <div class="text-center mb-8">
+                <a href="index.html" class="inline-block">
+                    <img src="../assets/images/SDC Logo.png" alt="Sakthi Dental Clinic" class="h-20 mx-auto mb-4">
+                </a>
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">Admin Login</h1>
+                <p class="text-gray-600">Sakthi Dental Clinic Management</p>
+            </div>
+
+            <!-- Login Card -->
+            <div class="bg-white rounded-2xl shadow-2xl p-8">
+                
+                <!-- Login Form -->
+                <form id="admin-login-form" class="space-y-6">
+                    
+                    <!-- Email Field -->
+                    <div>
+                        <label for="admin-email" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-envelope text-purple-600 mr-2"></i>Email Address
+                        </label>
+                        <input 
+                            type="email" 
+                            id="admin-email" 
+                            name="email"
+                            required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent transition"
+                            placeholder="admin@clinic.com"
+                        >
+                    </div>
+
+                    <!-- Password Field -->
+                    <div>
+                        <label for="admin-password" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-lock text-purple-600 mr-2"></i>Password
+                        </label>
+                        <div class="relative">
+                            <input 
+                                type="password" 
+                                id="admin-password" 
+                                name="password"
+                                required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent transition pr-12"
+                                placeholder="Enter your password"
+                            >
+                            <button 
+                                type="button" 
+                                id="toggle-password"
+                                class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700"
+                            >
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Remember Me -->
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center">
+                            <input type="checkbox" id="remember-me" class="w-4 h-4 text-purple-600 border-gray-300 rounded focus:ring-purple-500">
+                            <span class="ml-2 text-sm text-gray-600">Remember me</span>
+                        </label>
+                        <a href="#" class="text-sm text-purple-600 hover:text-purple-700">Forgot password?</a>
+                    </div>
+
+                    <!-- Message Display -->
+                    <div id="login-message" class="hidden p-4 rounded-lg text-sm"></div>
+
+                    <!-- Login Button -->
+                    <button 
+                        type="submit" 
+                        id="login-btn"
+                        class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 px-6 rounded-lg font-semibold hover:from-purple-700 hover:to-pink-700 transition shadow-lg transform hover:scale-105"
+                    >
+                        <i class="fas fa-sign-in-alt mr-2"></i>Login to Dashboard
+                    </button>
+                </form>
+
+                <!-- Divider -->
+                <div class="mt-6 text-center">
+                    <p class="text-sm text-gray-600">
+                        <a href="../index.html" class="text-purple-600 hover:text-purple-700">
+                            <i class="fas fa-arrow-left mr-1"></i>Back to Website
+                        </a>
+                    </p>
+                </div>
+
+                <!-- Admin Info -->
+                <div class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                    <p class="text-xs text-blue-800 font-semibold mb-2">
+                        <i class="fas fa-info-circle mr-1"></i>Admin Login Credentials:
+                    </p>
+                    <p class="text-xs text-blue-700">
+                        Email: <code class="bg-blue-100 px-2 py-1 rounded">admin@clinic.com</code><br>
+                        Password: <code class="bg-blue-100 px-2 py-1 rounded">admin123</code>
+                    </p>
+                    <p class="text-xs text-blue-600 mt-2">
+                        <i class="fas fa-shield-alt mr-1"></i>Secure admin access for Sakthi Dental Clinic
+                    </p>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="text-center mt-6 text-sm text-gray-600">
+                <p>&copy; 2024 Sakthi Dental Clinic. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Script -->
+    <script>
+        // Toggle password visibility
+        document.getElementById('toggle-password').addEventListener('click', function() {
+            const passwordInput = document.getElementById('admin-password');
+            const icon = this.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+
+        // Show message function
+        function showMessage(message, type) {
+            const messageDiv = document.getElementById('login-message');
+            messageDiv.textContent = message;
+            messageDiv.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800');
+            
+            if (type === 'success') {
+                messageDiv.classList.add('bg-green-100', 'text-green-800');
+            } else {
+                messageDiv.classList.add('bg-red-100', 'text-red-800');
+            }
+            
+            setTimeout(() => {
+                messageDiv.classList.add('hidden');
+            }, 5000);
+        }
+
+        // Admin login form submission
+        document.getElementById('admin-login-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('admin-email').value.trim();
+            const password = document.getElementById('admin-password').value;
+            const loginBtn = document.getElementById('login-btn');
+            
+            // Validate
+            if (!email || !password) {
+                showMessage('Please enter both email and password', 'error');
+                return;
+            }
+            
+            // Show loading state
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Logging in...';
+            
+            try {
+                // Call backend API
+                const response = await fetch('http://localhost:4000/api/admin/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Store token and admin info
+                    localStorage.setItem('adminToken', data.data.token);
+                    localStorage.setItem('adminInfo', JSON.stringify({
+                        name: data.data.name,
+                        email: data.data.email,
+                        role: data.data.role
+                    }));
+                    
+                    showMessage('Login successful! Redirecting to dashboard...', 'success');
+                    
+                    // Redirect to dashboard after 1 second
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1000);
+                } else {
+                    showMessage(data.message || 'Invalid credentials', 'error');
+                    loginBtn.disabled = false;
+                    loginBtn.innerHTML = '<i class="fas fa-sign-in-alt mr-2"></i>Login to Dashboard';
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                showMessage('Unable to connect to server. Please try again.', 'error');
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '<i class="fas fa-sign-in-alt mr-2"></i>Login to Dashboard';
+            }
+        });
+
+        // Check if already logged in
+        window.addEventListener('DOMContentLoaded', function() {
+            const token = localStorage.getItem('adminToken');
+            if (token) {
+                // Verify token is still valid
+                fetch('http://localhost:4000/api/admin/profile', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        window.location.href = 'dashboard.html';
+                    }
+                })
+                .catch(error => {
+                    console.log('Token invalid, staying on login page');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+

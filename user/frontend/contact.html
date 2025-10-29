@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Sakthi Dental Clinic - Book your appointment today">
+    <title>Contact Us - Sakthi Dental Clinic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Dark mode styles */
+        body.dark {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+        body.dark nav {
+            background-color: #2d3748;
+        }
+        body.dark .bg-white {
+            background-color: #2d3748 !important;
+        }
+        body.dark .bg-gray-50 {
+            background-color: #1a202c !important;
+        }
+        body.dark .text-gray-800 {
+            color: #e2e8f0 !important;
+        }
+        body.dark .text-gray-600 {
+            color: #cbd5e0 !important;
+        }
+        body.dark .text-gray-700 {
+            color: #e2e8f0 !important;
+        }
+        body.dark footer {
+            background-color: #1a202c;
+        }
+    </style>
+</head>
+<body class="font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <img src="../assets/images/SDC Logo.png" alt="Sakthi Dental Clinic Logo" class="h-12 w-auto">
+                    <h1 class="text-2xl font-bold text-purple-600">Sakthi Dental Clinic</h1>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <ul class="hidden md:flex space-x-8 items-center">
+                    <li><a href="index.html" class="text-gray-700 hover:text-purple-600 transition">Home</a></li>
+                    <li><a href="about.html" class="text-gray-700 hover:text-purple-600 transition">About Us</a></li>
+                    <li><a href="treatments.html" class="text-gray-700 hover:text-purple-600 transition">Treatments</a></li>
+                    <li><a href="faqs.html" class="text-gray-700 hover:text-purple-600 transition">FAQs</a></li>
+                    <li><a href="contact.html" class="text-purple-600 font-semibold">Contact</a></li>
+                    <li><a href="appointment.html" class="bg-purple-600 text-white px-6 py-2 rounded-full hover:bg-purple-700 transition">Book Appointment</a></li>
+                    <!-- Dark Mode Toggle -->
+                    <li>
+                        <button id="theme-toggle" class="text-gray-700 hover:text-purple-600 transition p-2" aria-label="Toggle Dark Mode">
+                            <i class="fas fa-moon text-xl"></i>
+                        </button>
+                    </li>
+                </ul>
+                
+                <!-- Mobile Menu Button & Theme Toggle -->
+                <div class="md:hidden flex items-center space-x-3">
+                    <button id="theme-toggle-mobile" class="text-gray-700 p-2" aria-label="Toggle Dark Mode">
+                        <i class="fas fa-moon text-xl"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="text-gray-700">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
+                <ul class="space-y-3">
+                    <li><a href="index.html" class="block text-gray-700 hover:text-purple-600 transition">Home</a></li>
+                    <li><a href="about.html" class="block text-gray-700 hover:text-purple-600 transition">About Us</a></li>
+                    <li><a href="treatments.html" class="block text-gray-700 hover:text-purple-600 transition">Treatments</a></li>
+                    <li><a href="faqs.html" class="block text-gray-700 hover:text-purple-600 transition">FAQs</a></li>
+                    <li><a href="contact.html" class="block text-purple-600 font-semibold">Contact</a></li>
+                    <li><a href="appointment.html" class="block bg-purple-600 text-white px-6 py-2 rounded-full hover:bg-purple-700 transition text-center">Book Appointment</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-16 bg-gradient-to-br from-purple-50 to-pink-50">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Get in Touch</h2>
+            <p class="text-xl text-gray-600">We're here to help you achieve the perfect smile</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-6">We would love to hear from you</h3>
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-gray-700 font-semibold mb-2">Name <span class="text-red-500">*</span></label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-gray-700 font-semibold mb-2">Email <span class="text-red-500">*</span></label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-gray-700 font-semibold mb-2">Phone Number <span class="text-red-500">*</span></label>
+                            <input type="tel" id="phone" name="phone" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-gray-700 font-semibold mb-2">Your Message</label>
+                            <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600"></textarea>
+                        </div>
+                        <button type="submit" id="submit-btn" class="bg-purple-600 text-white px-8 py-3 rounded-full hover:bg-purple-700 transition font-semibold w-full md:w-auto">
+                            <i class="fas fa-paper-plane mr-2"></i>Submit
+                        </button>
+                    </form>
+                    <div id="form-message" class="hidden mt-6 p-6 rounded-lg"></div>
+                </div>
+
+                <!-- Contact Information -->
+                <div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-6">Reach us</h3>
+                    <div class="space-y-6">
+                        <!-- Address -->
+                        <div class="flex items-start">
+                            <div class="bg-purple-100 w-12 h-12 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-purple-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-1">Address</h4>
+                                <p class="text-gray-600">B2/8, SBM Layout, Anthivadi, Hosur, Tamil Nadu 635109, India</p>
+                            </div>
+                        </div>
+                        <!-- Email -->
+                        <div class="flex items-start">
+                            <div class="bg-purple-100 w-12 h-12 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-envelope text-purple-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-1">Email</h4>
+                                <p class="text-gray-600">info@sakthidentalclinic.in</p>
+                            </div>
+                        </div>
+                        <!-- Phone -->
+                        <div class="flex items-start">
+                            <div class="bg-purple-100 w-12 h-12 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-phone text-purple-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-1">Phone</h4>
+                                <p class="text-gray-600">+91 9862890897<br>+91 9363298118</p>
+                            </div>
+                        </div>
+                        <!-- Timings -->
+                        <div class="flex items-start">
+                            <div class="bg-purple-100 w-12 h-12 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-clock text-purple-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-1">Timings</h4>
+                                <p class="text-gray-600"><strong>Sunday to Saturday: 9am to 8pm</strong></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map -->
+                    <div class="mt-8">
+                        <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-lg p-8 text-center">
+                            <i class="fas fa-map-marked-alt text-purple-600 text-6xl mb-4"></i>
+                            <p class="text-gray-700">Visit us at our convenient location in Hosur</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- About -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <img src="../assets/images/SDC Logo.png" alt="Sakthi Dental Clinic Logo" class="h-10 w-auto">
+                        <h3 class="text-xl font-bold">Sakthi Dental Clinic</h3>
+                    </div>
+                    <p class="text-gray-400">Specialized dental care for women, children & families in Hosur.</p>
+                </div>
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-purple-400 transition">Home</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-purple-400 transition">About Us</a></li>
+                        <li><a href="treatments.html" class="text-gray-400 hover:text-purple-400 transition">Treatments</a></li>
+                        <li><a href="faqs.html" class="text-gray-400 hover:text-purple-400 transition">FAQs</a></li>
+                        <li><a href="privacy.html" class="text-gray-400 hover:text-purple-400 transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <!-- Services -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Key Treatments</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Dental Implants</li>
+                        <li>Orthodontic Braces</li>
+                        <li>Root Canal Therapy</li>
+                        <li>Teeth Whitening</li>
+                        <li>Pediatric Dentistry</li>
+                    </ul>
+                </div>
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Us</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><i class="fas fa-map-marker-alt text-purple-400"></i> B2/8, SBM Layout, Anthivadi, Hosur, Tamil Nadu 635109</li>
+                        <li><i class="fas fa-envelope text-purple-400"></i> info@sakthidentalclinic.in</li>
+                        <li><i class="fas fa-phone text-purple-400"></i> +91 9862890897<br>+91 9363298118</li>
+                    </ul>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-400 hover:text-purple-400 transition"><i class="fab fa-facebook text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-purple-400 transition"><i class="fab fa-instagram text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-purple-400 transition"><i class="fab fa-youtube text-2xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+                <p>&copy; 2024 Sakthi Dental Clinic. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        console.log('✅ Contact page loaded');
+
+        // Contact form submission
+        const contactForm = document.getElementById('contact-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const formMessage = document.getElementById('form-message');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                console.log('📧 Contact form submitted!');
+
+                // Get form data
+                const formData = {
+                    name: document.getElementById('name').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    phone: document.getElementById('phone').value.trim(),
+                    message: document.getElementById('message').value.trim()
+                };
+
+                console.log('📋 Form data:', formData);
+
+                // Disable button
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Sending...';
+                formMessage.classList.add('hidden');
+
+                try {
+                    console.log('📤 Sending to API: http://localhost:3000/api/contact');
+
+                    const response = await fetch('http://localhost:3000/api/contact', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(formData)
+                    });
+
+                    console.log('📥 Response status:', response.status);
+
+                    const data = await response.json();
+                    console.log('📥 Response data:', data);
+
+                    formMessage.classList.remove('hidden');
+
+                    if (data.success) {
+                        console.log('✅ SUCCESS!');
+                        
+                        formMessage.className = 'mt-6 p-6 rounded-lg bg-green-100 text-green-800 border-2 border-green-300';
+                        formMessage.innerHTML = `
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-4xl mr-4"></i>
+                                <div class="flex-1">
+                                    <h3 class="text-2xl font-bold mb-2">✅ Message Sent Successfully!</h3>
+                                    <p class="mb-3">${data.message}</p>
+                                    <div class="bg-white bg-opacity-50 p-4 rounded-lg">
+                                        <p class="font-semibold mb-2">📋 Your Message Details:</p>
+                                        <p><strong>ID:</strong> ${data.data.id || data.data._id}</p>
+                                        <p><strong>Name:</strong> ${data.data.name}</p>
+                                        <p><strong>Email:</strong> ${data.data.email}</p>
+                                        <p><strong>Phone:</strong> ${data.data.phone}</p>
+                                        <p><strong>Status:</strong> <span class="text-green-600 font-semibold">${data.data.status}</span></p>
+                                    </div>
+                                    <p class="mt-4 text-sm">
+                                        ✅ Saved to MongoDB<br>
+                                        ✅ Admin can view your message<br>
+                                        ✅ We will contact you soon!
+                                    </p>
+                                </div>
+                            </div>
+                        `;
+
+                        // Reset form
+                        contactForm.reset();
+                        
+                        // Scroll to message
+                        formMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                    } else {
+                        console.error('❌ Failed:', data.message);
+                        
+                        formMessage.className = 'mt-6 p-6 rounded-lg bg-red-100 text-red-800 border-2 border-red-300';
+                        formMessage.innerHTML = `
+                            <div class="flex items-start">
+                                <i class="fas fa-exclamation-circle text-4xl mr-4"></i>
+                                <div>
+                                    <h3 class="text-xl font-bold mb-2">❌ Submission Failed</h3>
+                                    <p>${data.message}</p>
+                                </div>
+                            </div>
+                        `;
+                        
+                        formMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+
+                } catch (error) {
+                    console.error('❌ Error:', error);
+                    
+                    formMessage.classList.remove('hidden');
+                    formMessage.className = 'mt-6 p-6 rounded-lg bg-red-100 text-red-800 border-2 border-red-300';
+                    formMessage.innerHTML = `
+                        <div class="flex items-start">
+                            <i class="fas fa-exclamation-triangle text-4xl mr-4"></i>
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">❌ Connection Error</h3>
+                                <p>Unable to connect to server. Please check if the server is running.</p>
+                                <p class="text-sm mt-2">Error: ${error.message}</p>
+                            </div>
+                        </div>
+                    `;
+                    
+                    formMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } finally {
+                    // Re-enable button
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-paper-plane mr-2"></i>Submit';
+                }
+            });
+
+            console.log('✅ Contact form ready!');
+        }
+
+        // Dark mode toggle (inline to avoid conflicts)
+        const themeToggle = document.getElementById('theme-toggle');
+        if (themeToggle) {
+            themeToggle.addEventListener('click', function() {
+                document.body.classList.toggle('dark');
+                const icon = this.querySelector('i');
+                if (document.body.classList.contains('dark')) {
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                } else {
+                    icon.classList.remove('fa-sun');
+                    icon.classList.add('fa-moon');
+                }
+            });
+        }
+    </script>
+
+    <!-- script.js DISABLED to prevent form handler conflicts -->
+</body>
+</html>
+
