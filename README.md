@@ -302,8 +302,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 👨‍💻 Author
 
 **Your Name**
-- GitHub: [@yourusername](https://github.com/yourusername)
-- Email: your.email@example.com
+- GitHub: https://github.com/Pratikshinde99
+- Email: ps175581@gmail.com
 
 ---
 
@@ -320,7 +320,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 If you have any questions or need help, please:
 - Open an issue on GitHub
-- Check the [PROJECT_COMPLETE.md](PROJECT_COMPLETE.md) for detailed documentation
 - Contact the development team
 
 ---
