@@ -1,7 +1,7 @@
 // Sakthi Dental Clinic - JavaScript
 
 console.log('🦷 Sakthi Dental Clinic - Script loaded!');
-console.log('🌐 Backend API: http://localhost:3000');
+console.log('🌐 Backend API: https://sakthi-dental-clinic.onrender.com');
 
 // Mobile Menu Toggle
 document.addEventListener('DOMContentLoaded', function() {
@@ -217,7 +217,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             // Submit to backend API
             try {
-                const response = await fetch('http://localhost:3000/api/contact', {
+                const response = await fetch('https://sakthi-dental-clinic.onrender.com/api/contact', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
@@ -299,7 +299,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 console.log('📤 Submitting appointment to backend...');
                 console.log('📋 Data:', { name, email, phone, date, time, treatment, message });
                 
-                const response = await fetch('http://localhost:3000/api/appointments', {
+                const response = await fetch('https://sakthi-dental-clinic.onrender.com/api/appointments', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'

@@ -313,7 +313,7 @@
         async function loadProfile() {
             try {
                 console.log('📋 Loading admin profile...');
-                const response = await fetch('http://localhost:4000/api/settings/profile');
+                const response = await fetch('https://sakthi-dental-clinic-admin.onrender.com/api/settings/profile');
 
                 const data = await response.json();
                 console.log('📋 Profile data:', data);
@@ -363,7 +363,7 @@
 
                 console.log('📤 Updating profile:', profileData);
 
-                const response = await fetch('http://localhost:4000/api/settings/profile', {
+                const response = await fetch('https://sakthi-dental-clinic-admin.onrender.com/api/settings/profile', {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json'
@@ -446,7 +446,7 @@
 
                 console.log('📤 Changing password...');
 
-                const response = await fetch('http://localhost:4000/api/settings/password', {
+                const response = await fetch('https://sakthi-dental-clinic-admin.onrender.com/api/settings/password', {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json'

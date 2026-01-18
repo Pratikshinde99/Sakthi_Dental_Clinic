@@ -205,7 +205,7 @@
                 });
 
                 console.log('📤 Request params:', params.toString());
-                const response = await fetch(`http://localhost:4000/api/appointments?${params}`);
+                const response = await fetch(`https://sakthi-dental-clinic-admin.onrender.com/api/appointments?${params}`);
 
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
@@ -331,7 +331,7 @@
         async function updateStats() {
             try {
                 console.log('Fetching dashboard stats...');
-                const response = await fetch('http://localhost:4000/api/admin/dashboard');
+                const response = await fetch('https://sakthi-dental-clinic-admin.onrender.com/api/admin/dashboard');
                 
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
@@ -363,7 +363,7 @@
     
     try {
         console.log('Fetching appointment details for ID:', id);
-        const response = await fetch(`http://localhost:4000/api/appointments/${id}`);
+        const response = await fetch(`https://sakthi-dental-clinic-admin.onrender.com/api/appointments/${id}`);
         
         const data = await response.json();
         
@@ -433,7 +433,7 @@
         async function updateStatus(id, status) {
             try {
                 console.log('Updating status for appointment ID:', id, 'to', status);
-                const response = await fetch(`http://localhost:4000/api/appointments/${id}/status`, {
+                const response = await fetch(`https://sakthi-dental-clinic-admin.onrender.com/api/appointments/${id}/status`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json'
@@ -461,7 +461,7 @@
             if (!confirm('Are you sure you want to delete this appointment?')) return;
 
             try {
-                const response = await fetch(`http://localhost:4000/api/appointments/${id}`, {
+                const response = await fetch(`https://sakthi-dental-clinic-admin.onrender.com/api/appointments/${id}`, {
                     method: 'DELETE'
                 });
 
